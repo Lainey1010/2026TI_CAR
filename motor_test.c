@@ -1,21 +1,10 @@
 #include "stm32f4xx.h"
-
+void Delay_ms(uint32_t xms);
 #define PWM_MAX 839   // 20kHz PWM, 占空比范围 0~839
 
 /* =========================
    简单延时
    ========================= */
-void Delay_ms(uint32_t ms)
-{
-    uint32_t i, j;
-    for (i = 0; i < ms; i++)
-    {
-        for (j = 0; j < 42000; j++)
-        {
-            __NOP();
-        }
-    }
-}
 
 /* =========================
    GPIO方向脚初始化
@@ -190,40 +179,40 @@ void Motor_SetSpeed(uint8_t motor, int16_t speed)
             TIM_SetCompare1(TIM1, duty);
             break;
 
-        case 2: // B电机：PD2 BIN1，PD3 BIN2
-            if (speed > 0)
-            {
-                GPIO_SetBits(GPIOD, GPIO_Pin_2);
-                GPIO_ResetBits(GPIOD, GPIO_Pin_3);
-            }
-            else if (speed < 0)
-            {
-                GPIO_ResetBits(GPIOD, GPIO_Pin_2);
-                GPIO_SetBits(GPIOD, GPIO_Pin_3);
-            }
-            else
-            {
-                GPIO_ResetBits(GPIOD, GPIO_Pin_2);
-                GPIO_ResetBits(GPIOD, GPIO_Pin_3);
-            }
-            TIM_SetCompare2(TIM1, duty);
-            break;
+       case 2: // B电机：PD2 BIN1，PD3 BIN2，左后轮
+    if (speed > 0)
+    {
+        GPIO_ResetBits(GPIOD, GPIO_Pin_2);
+        GPIO_SetBits(GPIOD, GPIO_Pin_3);
+    }
+    else if (speed < 0)
+    {
+        GPIO_SetBits(GPIOD, GPIO_Pin_2);
+        GPIO_ResetBits(GPIOD, GPIO_Pin_3);
+    }
+    else
+    {
+        GPIO_ResetBits(GPIOD, GPIO_Pin_2);
+        GPIO_ResetBits(GPIOD, GPIO_Pin_3);
+    }
+    TIM_SetCompare2(TIM1, duty);
+    break;
 
         case 3: // C电机：PD4 CIN1，PD5 CIN2
             if (speed > 0)
             {
-                GPIO_SetBits(GPIOD, GPIO_Pin_4);
-                GPIO_ResetBits(GPIOD, GPIO_Pin_5);
+                GPIO_SetBits(GPIOD, GPIO_Pin_5);
+                GPIO_ResetBits(GPIOD, GPIO_Pin_4);
             }
             else if (speed < 0)
             {
-                GPIO_ResetBits(GPIOD, GPIO_Pin_4);
-                GPIO_SetBits(GPIOD, GPIO_Pin_5);
+                GPIO_ResetBits(GPIOD, GPIO_Pin_5);
+                GPIO_SetBits(GPIOD, GPIO_Pin_4);
             }
             else
             {
-                GPIO_ResetBits(GPIOD, GPIO_Pin_4);
                 GPIO_ResetBits(GPIOD, GPIO_Pin_5);
+                GPIO_ResetBits(GPIOD, GPIO_Pin_4);
             }
             TIM_SetCompare3(TIM1, duty);
             break;
@@ -262,7 +251,56 @@ void Motor_StopAll(void)
     Motor_SetSpeed(3, 0);
     Motor_SetSpeed(4, 0);
 }
+#define MOTOR_LF  1   // 左前轮 A
+#define MOTOR_LB  2   // 左后轮 B
+#define MOTOR_RB  3   // 右后轮 C
+#define MOTOR_RF  4   // 右前轮 D
 
+void Car_Forward(int16_t speed)
+{
+    Motor_SetSpeed(MOTOR_LF, speed);
+    Motor_SetSpeed(MOTOR_LB, speed);
+    Motor_SetSpeed(MOTOR_RB, speed);
+    Motor_SetSpeed(MOTOR_RF, speed);
+}
+
+void Car_Backward(int16_t speed)
+{
+    Motor_SetSpeed(MOTOR_LF, -speed);
+    Motor_SetSpeed(MOTOR_LB, -speed);
+    Motor_SetSpeed(MOTOR_RB, -speed);
+    Motor_SetSpeed(MOTOR_RF, -speed);
+}
+
+void Car_TurnLeft(int16_t speed)
+{
+    Motor_SetSpeed(MOTOR_LF, -speed);
+    Motor_SetSpeed(MOTOR_LB, -speed);
+    Motor_SetSpeed(MOTOR_RB, speed);
+    Motor_SetSpeed(MOTOR_RF, speed);
+}
+
+void Car_TurnRight(int16_t speed)
+{
+    Motor_SetSpeed(MOTOR_LF, speed);
+    Motor_SetSpeed(MOTOR_LB, speed);
+    Motor_SetSpeed(MOTOR_RB, -speed);
+    Motor_SetSpeed(MOTOR_RF, -speed);
+}
+
+void Car_SetDifferentialSpeed(int16_t left_speed, int16_t right_speed)
+{
+    Motor_SetSpeed(MOTOR_LF, left_speed);
+    Motor_SetSpeed(MOTOR_LB, left_speed);
+
+    Motor_SetSpeed(MOTOR_RB, right_speed);
+    Motor_SetSpeed(MOTOR_RF, right_speed);
+}
+
+void Car_Stop(void)
+{
+    Motor_StopAll();
+}
 /* =========================
    主函数测试
    ========================= */
@@ -271,46 +309,45 @@ int main(void)
     Motor_GPIO_Init();
     Motor_PWM_Init();
 
+    Car_Stop();
+    Delay_ms(1000);
+
     while (1)
     {
-        // 测试A电机正转
-        Motor_SetSpeed(1, 300);
+//        // 前进
+//        Car_Forward(250);
+//        Delay_ms(2000);
+//        Car_Stop();
+//        Delay_ms(1000);
+
+//        // 后退
+//        Car_Backward(250);
+//        Delay_ms(2000);
+//        Car_Stop();
+//        Delay_ms(1000);
+
+//        // 原地左转
+//        Car_TurnLeft(250);
+//        Delay_ms(1500);
+//        Car_Stop();
+//        Delay_ms(1000);
+
+//        // 原地右转
+//        Car_TurnRight(250);
+//        Delay_ms(1500);
+//        Car_Stop();
+//        Delay_ms(1000);
+
+//        // 左侧慢，右侧快：小车向左缓弯
+//        Car_SetDifferentialSpeed(150, 300);
+//        Delay_ms(2000);
+//        Car_Stop();
+//        Delay_ms(1000);
+
+        // 左侧快，右侧慢：小车向右缓弯
+        Car_SetDifferentialSpeed(300, 150);
         Delay_ms(2000);
-        Motor_SetSpeed(1, 0);
-        Delay_ms(1000);
-
-        // 测试A电机反转
-        Motor_SetSpeed(1, -300);
+        Car_Stop();
         Delay_ms(2000);
-        Motor_SetSpeed(1, 0);
-        Delay_ms(1000);
-
-        // 测试B电机
-        Motor_SetSpeed(2, 300);
-        Delay_ms(2000);
-        Motor_SetSpeed(2, 0);
-        Delay_ms(1000);
-
-        // 测试C电机
-        Motor_SetSpeed(3, 300);
-        Delay_ms(2000);
-        Motor_SetSpeed(3, 0);
-        Delay_ms(1000);
-
-        // 测试D电机
-        Motor_SetSpeed(4, 300);
-        Delay_ms(2000);
-        Motor_SetSpeed(4, 0);
-        Delay_ms(1000);
-
-        // 四个电机一起慢速转
-        Motor_SetSpeed(1, 250);
-        Motor_SetSpeed(2, 250);
-        Motor_SetSpeed(3, 250);
-        Motor_SetSpeed(4, 250);
-        Delay_ms(3000);
-
-        Motor_StopAll();
-        Delay_ms(3000);
     }
 }
