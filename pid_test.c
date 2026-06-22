@@ -702,31 +702,31 @@ void Chassis_RunMs(uint32_t duration_ms)
         Delay_ms(50);
     }
 }
-/* =========================
-   主函数
-   ========================= */
-int main(void)
-{
-    Motor_GPIO_Init();
-    Motor_PWM_Init();
+///* =========================
+//   主函数
+//   ========================= */
+//int main(void)
+//{
+//    Motor_GPIO_Init();
+//    Motor_PWM_Init();
 
-    Encoder_Init();
-    Encoder_Clear();
+//    Encoder_Init();
+//    Encoder_Clear();
 
-    PID_ClearAll();
+//    PID_ClearAll();
 
-    Motor_StopAll();
-    Delay_ms(1000);
+//    Motor_StopAll();
+//    Delay_ms(1000);
 
-    pid_enable = 1;
+//    pid_enable = 1;
 
-    while (1)
-    {
-        PID_ClearAll();
-        Car_Forward_PID(30);
-        Chassis_RunMs(2000);
+//    while (1)
+//    {
+//        PID_ClearAll();
+//        Car_Forward_PID(30);
+//        Chassis_RunMs(2000);
 
-        Car_Stop_PID();
-        Chassis_RunMs(3000);
-    }
-}
+//        Car_Stop_PID();
+//        Chassis_RunMs(3000);
+//    }
+//}

@@ -2,7 +2,28 @@
 #include "No_Mcu_Ganv_Grayscale_Sensor_Config.h"
 #include "adc.h"
 #include <stdio.h>
+#pragma import(__use_no_semihosting)
 
+struct __FILE
+{
+    int handle;
+};
+
+FILE __stdout;
+
+void _sys_exit(int x)
+{
+    x = x;
+}
+
+int fputc(int ch, FILE *f)
+{
+    USART_SendData(USART1, (uint8_t)ch);
+
+    while (USART_GetFlagStatus(USART1, USART_FLAG_TXE) == RESET);
+
+    return ch;
+}
 /*
 感为无 MCU 八路灰度校准程序
 
@@ -73,15 +94,6 @@ void USART1_Init_115200(void)
 }
 
 
-/* printf 重定向到 USART1 */
-int fputc(int ch, FILE *f)
-{
-    USART_SendData(USART1, (uint8_t)ch);
-
-    while (USART_GetFlagStatus(USART1, USART_FLAG_TXE) == RESET);
-
-    return ch;
-}
 
 
 /* =========================

@@ -301,53 +301,53 @@ void Car_Stop(void)
 {
     Motor_StopAll();
 }
-/* =========================
-   主函数测试
-   ========================= */
-int main(void)
-{
-    Motor_GPIO_Init();
-    Motor_PWM_Init();
+///* =========================
+//   主函数测试
+//   ========================= */
+//int main(void)
+//{
+//    Motor_GPIO_Init();
+//    Motor_PWM_Init();
 
-    Car_Stop();
-    Delay_ms(1000);
+//    Car_Stop();
+//    Delay_ms(1000);
 
-    while (1)
-    {
-//        // 前进
-//        Car_Forward(250);
+//    while (1)
+//    {
+////        // 前进
+////        Car_Forward(250);
+////        Delay_ms(2000);
+////        Car_Stop();
+////        Delay_ms(1000);
+
+////        // 后退
+////        Car_Backward(250);
+////        Delay_ms(2000);
+////        Car_Stop();
+////        Delay_ms(1000);
+
+////        // 原地左转
+////        Car_TurnLeft(250);
+////        Delay_ms(1500);
+////        Car_Stop();
+////        Delay_ms(1000);
+
+////        // 原地右转
+////        Car_TurnRight(250);
+////        Delay_ms(1500);
+////        Car_Stop();
+////        Delay_ms(1000);
+
+////        // 左侧慢，右侧快：小车向左缓弯
+////        Car_SetDifferentialSpeed(150, 300);
+////        Delay_ms(2000);
+////        Car_Stop();
+////        Delay_ms(1000);
+
+//        // 左侧快，右侧慢：小车向右缓弯
+//        Car_SetDifferentialSpeed(300, 150);
 //        Delay_ms(2000);
 //        Car_Stop();
-//        Delay_ms(1000);
-
-//        // 后退
-//        Car_Backward(250);
 //        Delay_ms(2000);
-//        Car_Stop();
-//        Delay_ms(1000);
-
-//        // 原地左转
-//        Car_TurnLeft(250);
-//        Delay_ms(1500);
-//        Car_Stop();
-//        Delay_ms(1000);
-
-//        // 原地右转
-//        Car_TurnRight(250);
-//        Delay_ms(1500);
-//        Car_Stop();
-//        Delay_ms(1000);
-
-//        // 左侧慢，右侧快：小车向左缓弯
-//        Car_SetDifferentialSpeed(150, 300);
-//        Delay_ms(2000);
-//        Car_Stop();
-//        Delay_ms(1000);
-
-        // 左侧快，右侧慢：小车向右缓弯
-        Car_SetDifferentialSpeed(300, 150);
-        Delay_ms(2000);
-        Car_Stop();
-        Delay_ms(2000);
-    }
-}
+//    }
+//}

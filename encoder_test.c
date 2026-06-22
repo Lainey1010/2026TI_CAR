@@ -291,53 +291,53 @@ void Encoder_GetSpeed(void)
 }
 
 
-/* =========================
-   主函数
-   ========================= */
-int main(void)
-{
-    Encoder_Init();
-    Encoder_Clear();
+///* =========================
+//   主函数
+//   ========================= */
+//int main(void)
+//{
+//    Encoder_Init();
+//    Encoder_Clear();
 
-    while (1)
-    {
-        Encoder_GetSpeed();
+//    while (1)
+//    {
+//        Encoder_GetSpeed();
 
-        /*
-        在 Keil Watch 窗口添加这些变量：
+//        /*
+//        在 Keil Watch 窗口添加这些变量：
 
-        speed_lf
-        speed_lb
-        speed_rb
-        speed_rf
+//        speed_lf
+//        speed_lb
+//        speed_rb
+//        speed_rf
 
-        pos_lf
-        pos_lb
-        pos_rb
-        pos_rf
+//        pos_lf
+//        pos_lb
+//        pos_rb
+//        pos_rf
 
-        delta_lf_raw
-        delta_lb_raw
-        delta_rb_raw
-        delta_rf_raw
+//        delta_lf_raw
+//        delta_lb_raw
+//        delta_rb_raw
+//        delta_rf_raw
 
-        raw_lf
-        raw_lb
-        raw_rb
-        raw_rf
+//        raw_lf
+//        raw_lb
+//        raw_rb
+//        raw_rf
 
-        测试方法：
-        按“让小车前进”的方向手转轮子。
+//        测试方法：
+//        按“让小车前进”的方向手转轮子。
 
-        正常现象：
-        左前轮前进方向转动 -> speed_lf 为正
-        左后轮前进方向转动 -> speed_lb 为正
-        右后轮前进方向转动 -> speed_rb 为正
-        右前轮前进方向转动 -> speed_rf 为正
+//        正常现象：
+//        左前轮前进方向转动 -> speed_lf 为正
+//        左后轮前进方向转动 -> speed_lb 为正
+//        右后轮前进方向转动 -> speed_rb 为正
+//        右前轮前进方向转动 -> speed_rf 为正
 
-        反方向转，对应 speed_xx 应该为负。
-        */
+//        反方向转，对应 speed_xx 应该为负。
+//        */
 
-        Delay_ms(100);
-    }
-}
+//        Delay_ms(100);
+//    }
+//}

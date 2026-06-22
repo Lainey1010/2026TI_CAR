@@ -2234,63 +2234,63 @@ test_motor = 0;
 }
 
 /* =========================
-主函数
-========================= */
-int main(void)
-{
-Motor_GPIO_Init();
-Motor_PWM_Init();
+//主函数
+//========================= */
+//int main(void)
+//{
+//Motor_GPIO_Init();
+//Motor_PWM_Init();
 
-Encoder_Init();
-Encoder_Clear();
+//Encoder_Init();
+//Encoder_Clear();
 
-Motor_StopAll();
-Delay_ms(1000);
+//Motor_StopAll();
+//Delay_ms(1000);
 
-while (1)
-{
-    /*
-    Watch 里添加：
+//while (1)
+//{
+//    /*
+//    Watch 里添加：
 
-    test_motor
+//    test_motor
 
-    speed_lf
-    speed_lb
-    speed_rb
-    speed_rf
+//    speed_lf
+//    speed_lb
+//    speed_rb
+//    speed_rf
 
-    pos_lf
-    pos_lb
-    pos_rb
-    pos_rf
+//    pos_lf
+//    pos_lb
+//    pos_rb
+//    pos_rf
 
-    正常结果：
+//    正常结果：
 
-    test_motor = 1 时：
-    左前轮转，speed_lf > 0，其他 speed 接近 0
+//    test_motor = 1 时：
+//    左前轮转，speed_lf > 0，其他 speed 接近 0
 
-    test_motor = 2 时：
-    左后轮转，speed_lb > 0，其他 speed 接近 0
+//    test_motor = 2 时：
+//    左后轮转，speed_lb > 0，其他 speed 接近 0
 
-    test_motor = 3 时：
-    右后轮转，speed_rb > 0，其他 speed 接近 0
+//    test_motor = 3 时：
+//    右后轮转，speed_rb > 0，其他 speed 接近 0
 
-    test_motor = 4 时：
-    右前轮转，speed_rf > 0，其他 speed 接近 0
-    */
+//    test_motor = 4 时：
+//    右前轮转，speed_rf > 0，其他 speed 接近 0
+//    */
 
-    Test_OneMotor(MOTOR_LF, 200);
-    Delay_ms(1000);
+//    Test_OneMotor(MOTOR_LF, 200);
+//    Delay_ms(1000);
 
-    Test_OneMotor(MOTOR_LB, 200);
-    Delay_ms(1000);
+//    Test_OneMotor(MOTOR_LB, 200);
+//    Delay_ms(1000);
 
-    Test_OneMotor(MOTOR_RB, 200);
-    Delay_ms(1000);
+//    Test_OneMotor(MOTOR_RB, 200);
+//    Delay_ms(1000);
 
-    Test_OneMotor(MOTOR_RF, 200);
-    Delay_ms(2000);
-}
-}
+//    Test_OneMotor(MOTOR_RF, 200);
+//    Delay_ms(2000);
+//}
+//}
 
 
